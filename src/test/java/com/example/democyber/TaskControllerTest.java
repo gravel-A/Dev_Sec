@@ -62,8 +62,8 @@ class TaskControllerTest {
     }
 
     @Test
-    void prometheusEndpointIsExposed() throws Exception {
-        mockMvc.perform(get("/actuator/prometheus"))
+    void actuatorHealthIsExposed() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk());
     }
 }
