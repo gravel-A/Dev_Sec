@@ -85,7 +85,7 @@ jobs:
       # 6. Container Vulnerability Scan (Trivy)
       - name: Generate Trivy JSON report
         if: always()
-        uses: aquasecurity/trivy-action@0.20.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           format: 'json'
@@ -101,7 +101,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Enforce Trivy security gate (HIGH & CRITICAL)
-        uses: aquasecurity/trivy-action@0.20.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           format: 'table'
