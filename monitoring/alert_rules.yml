@@ -1,0 +1,11 @@
+groups:
+  - name: spring-app-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="spring-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spring Boot application is down"
+          description: "Prometheus has failed to scrape spring-app for more than 1 minute."
