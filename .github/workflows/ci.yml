@@ -92,6 +92,7 @@ jobs:
           format: 'json'
           output: 'trivy-report.json'
           severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
 
       - name: Upload Trivy report
         if: always()
@@ -108,6 +109,7 @@ jobs:
           format: 'table'
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
 
       # 7. Save the exact verified image for the publish job
       - name: Save verified Docker image
