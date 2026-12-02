@@ -1,7 +1,7 @@
 # DevSecOps Final Project — Interview & Oral Exam Notes
 
 ## 1. What This Project Is
-A **Spring Boot 3.3 (Java 17)** REST API (`democyber`) with a full **DevSecOps CI/CD pipeline** and **observability stack**:
+A **Spring Boot 3.5 (Java 17)** REST API (`democyber`) with a full **DevSecOps CI/CD pipeline** and **observability stack**:
 - **Application:** `TaskController` (`/`, `/api/tasks`, `/api/tasks/{id}`) + Spring Boot Actuator (`/actuator/health`, `/actuator/prometheus`) + JUnit 5/MockMvc tests + JaCoCo coverage.
 - **Container:** Multi-stage `Dockerfile` using `eclipse-temurin:17-jre-alpine` running as a **non-root user** (`appuser`).
 - **CI/CD Pipeline (`.github/workflows/ci.yml`):** Two-stage GitHub Actions workflow (`verify` -> `publish`) with **Gitleaks**, **Maven + JaCoCo**, **SonarCloud**, **Docker health check**, **Trivy**, and **Docker Hub**.
@@ -14,7 +14,7 @@ A **Spring Boot 3.3 (Java 17)** REST API (`democyber`) with a full **DevSecOps C
 2. **Hardened Dockerfile:** Used a multi-stage build (Maven build stage -> minimal JRE runtime stage) and created a non-root user (`appuser`) so the container never runs as `root`.
 3. **CI/CD (`verify` job, `contents: read`):**
    - `actions/checkout@v4` with `fetch-depth: 0` (needed for Gitleaks git-history scan & SonarCloud).
-   - **Gitleaks** (`gitleaks-action@v2`) scans code & git history for secrets and uploads `results.sarif`.
+   - **Gitleaks** (`gitleaks-action@v3`) scans code & git history for secrets and uploads `results.sarif`.
    - **Maven** (`mvn -B verify`) compiles, runs 6 unit tests, and generates JaCoCo coverage.
    - **SonarCloud** (`mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.qualitygate.wait=true`) enforces the Quality Gate.
    - **Docker build + health check** starts the container and polls `/actuator/health` until `UP`.

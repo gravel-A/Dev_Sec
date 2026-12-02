@@ -10,8 +10,8 @@ RUN mvn -B clean package -DskipTests
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-# Patch OS packages to remediate known Alpine CVEs
-RUN apk update && apk upgrade --no-cache
+# Patch OS packages and install wget for the Compose healthcheck
+RUN apk update && apk upgrade --no-cache && apk add --no-cache wget
 
 # Create a non-root user & group for container security
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup

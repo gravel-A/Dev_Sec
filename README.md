@@ -1,6 +1,6 @@
 # Democyber DevSecOps Final Project
 
-A Spring Boot 3.3 (Java 17) REST API secured and monitored with **Gitleaks**, **SonarCloud**, **Docker**, **Trivy**, **GitHub Actions**, **Prometheus**, and **Grafana**.
+A Spring Boot 3.5 (Java 17) REST API secured and monitored with **Gitleaks**, **SonarCloud**, **Docker**, **Trivy**, **GitHub Actions**, **Prometheus**, and **Grafana**.
 
 ## Project Structure
 
@@ -41,8 +41,9 @@ A Spring Boot 3.3 (Java 17) REST API secured and monitored with **Gitleaks**, **
   cd monitoring
   docker compose up -d
   ```
-- **Endpoints:**
-  - App: `http://localhost:8080`
-  - Prometheus metrics: `http://localhost:8080/actuator/prometheus`
-  - Prometheus UI: `http://localhost:9090`
-  - Grafana UI: `http://localhost:3001` (`admin` / `admin`, Prometheus URL: `http://prometheus:9090`, Dashboard ID: `11378`)
+- **Endpoints when the stack is started with Compose** (the app listens on 8080 inside the container; Compose publishes it on 8081 so it does not collide with another local process):
+  - App: `http://localhost:8081`
+  - Tasks: `http://localhost:8081/api/tasks`
+  - Prometheus metrics: `http://localhost:8081/actuator/prometheus`
+  - Prometheus UI: `http://localhost:9090` (Status → Targets should show `spring-app` as UP)
+  - Grafana UI: `http://localhost:3001` (`admin` / `admin`). Prometheus is already added, and the **Democyber** dashboard is loaded. Hit the app a few times, then the request-rate panel starts to move.
